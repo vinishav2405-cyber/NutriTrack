@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - NutriTrack{% endblock %}
+
+{% block content %}
+<div id="dashboard-root">
+  <!-- React will mount here -->
+  <div class="d-flex justify-content-center align-items-center py-5">
+    <div class="spinner-border text-success" role="status">
+      <span class="visually-hidden">Loading NutriTrack...</span>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block utility %}
+<!-- We override the utility block to allow React to manage the utility content or custom widgets -->
+<div id="dashboard-utility-root">
+  <!-- React can also mount sidebar utilities here if needed, or we keep standard HTML -->
+  <div class="card-banana mb-4">
+    <h5 class="text-success mb-3"><i class="fa-solid fa-bolt me-2"></i>Streak Center</h5>
+    <div class="d-flex align-items-center gap-2">
+      <span class="fs-2 text-warning fw-bold">5</span>
+      <div>
+        <strong>Days Streak!</strong>
+        <div class="text-secondary" style="font-size: 0.8rem;">Keep up the healthy eating.</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="card-banana">
+    <h5 class="text-success mb-3"><i class="fa-solid fa-lightbulb me-2"></i>Daily Tip</h5>
+    <p class="mb-0 text-secondary" style="font-size: 0.9rem;">
+      Include <em>Muringai Keerai</em> (drumstick leaves) in your diet today. They are extremely rich in Iron and Vitamin C, which increases iron absorption!
+    </p>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<!-- Babel Standalone for inline JSX compilation -->
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+<!-- Load the React Dashboard component script -->
+<script type="text/babel" src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

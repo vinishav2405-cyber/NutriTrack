@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}Weekly View - NutriTrack{% endblock %}
+
+{% block content %}
+<div id="week-root">
+  <div class="d-flex justify-content-center align-items-center py-5">
+    <div class="spinner-border text-success" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script type="text/babel" src="{{ url_for('static', filename='js/week.js') }}"></script>
+{% endblock %}

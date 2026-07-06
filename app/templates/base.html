@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}NutriTrack - Tamil Nadu Regional Nutrition Tracking{% endblock %}</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  
+  <!-- Font Awesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  
+  <!-- Custom Banana Leaf Theme CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
+  
+  {% block styles %}{% endblock %}
+</head>
+<body>
+
+  <!-- Mobile Top Nav -->
+  <div class="mobile-nav">
+    <div class="sidebar-logo m-0">
+      <i class="fa-solid fa-leaf"></i>
+      <span>NutriTrack</span>
+    </div>
+    <button class="btn btn-outline-light btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#mobileMenu" aria-expanded="false" aria-controls="mobileMenu">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+  </div>
+  
+  <!-- Mobile Menu Collapse -->
+  <div class="collapse bg-dark" id="mobileMenu" style="background-color: var(--color-sidebar-bg) !important;">
+    <div class="p-3">
+      <ul class="nav flex-column gap-2">
+        <li class="nav-item">
+          <a class="nav-link text-light px-3 py-2 rounded" href="/dashboard/"><i class="fa-solid fa-chart-simple me-2"></i> Dashboard</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-light px-3 py-2 rounded" href="/week/"><i class="fa-solid fa-calendar-week me-2"></i> Weekly View</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-light px-3 py-2 rounded" href="/recipes/"><i class="fa-solid fa-utensils me-2"></i> Recipes</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-light px-3 py-2 rounded" href="/inventory/"><i class="fa-solid fa-boxes-stacked me-2"></i> Inventory</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-light px-3 py-2 rounded" href="/budget/"><i class="fa-solid fa-indian-rupee-sign me-2"></i> Budget</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-light px-3 py-2 rounded" href="/badges/"><i class="fa-solid fa-award me-2"></i> Badges</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="app-container">
+    
+    <!-- Sidebar (Desktop only) -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <i class="fa-solid fa-leaf"></i>
+        <span>NutriTrack</span>
+      </div>
+      
+      <ul class="sidebar-menu">
+        <li class="sidebar-item {% if active_page == 'dashboard' %}active{% endif %}">
+          <a href="/dashboard/">
+            <i class="fa-solid fa-chart-simple"></i>
+            <span>Dashboard</span>
+          </a>
+        </li>
+        <li class="sidebar-item {% if active_page == 'week' %}active{% endif %}">
+          <a href="/week/">
+            <i class="fa-solid fa-calendar-week"></i>
+            <span>Weekly View</span>
+          </a>
+        </li>
+        <li class="sidebar-item {% if active_page == 'recipes' %}active{% endif %}">
+          <a href="/recipes/">
+            <i class="fa-solid fa-utensils"></i>
+            <span>Recipes</span>
+          </a>
+        </li>
+        <li class="sidebar-item {% if active_page == 'inventory' %}active{% endif %}">
+          <a href="/inventory/">
+            <i class="fa-solid fa-boxes-stacked"></i>
+            <span>Inventory</span>
+          </a>
+        </li>
+        <li class="sidebar-item {% if active_page == 'budget' %}active{% endif %}">
+          <a href="/budget/">
+            <i class="fa-solid fa-indian-rupee-sign"></i>
+            <span>Budget</span>
+          </a>
+        </li>
+        <li class="sidebar-item {% if active_page == 'badges' %}active{% endif %}">
+          <a href="/badges/">
+            <i class="fa-solid fa-award"></i>
+            <span>Badges</span>
+          </a>
+        </li>
+        <li class="sidebar-item {% if active_page == 'ai_chat' %}active{% endif %}">
+          <a href="/ai_chat/">
+            <i class="fa-solid fa-comment-medical"></i>
+            <span>AI Nutritionist</span>
+          </a>
+        </li>
+      </ul>
+      
+      <!-- Footer or User Profile in Sidebar -->
+      <div class="mt-auto pt-3 border-top border-secondary text-center" style="font-size: 0.85rem; color: var(--color-text-tertiary);">
+        <span>Tamil Nadu Nutrition Initiative</span>
+      </div>
+    </aside>
+
+    <!-- Main Wrapper (Content + Right Utility) -->
+    <div class="main-wrapper">
+      
+      <!-- Main Content Area -->
+      <main class="main-content">
+        {% block content %}
+        <div class="container-fluid">
+          <h1>Dashboard</h1>
+          <p class="text-secondary">Welcome to your Tamil Nadu Regional Nutrition Tracker.</p>
+        </div>
+        {% endblock %}
+      </main>
+      
+      <!-- Right Utility Panel (Desktop only) -->
+      <aside class="utility-panel d-none d-lg-block">
+        {% block utility %}
+        <div class="card-banana mb-4">
+          <h5 class="text-success mb-3"><i class="fa-solid fa-bolt me-2"></i>Streak Center</h5>
+          <div class="d-flex align-items-center gap-2">
+            <span class="fs-2 text-warning font-weight-bold">5</span>
+            <div>
+              <strong>Days Streak!</strong>
+              <div class="text-secondary" style="font-size: 0.8rem;">Keep up the healthy eating.</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="card-banana">
+          <h5 class="text-success mb-3"><i class="fa-solid fa-lightbulb me-2"></i>Daily Tip</h5>
+          <p class="mb-0 text-secondary" style="font-size: 0.9rem;">
+            Include <em>Muringai Keerai</em> (drumstick leaves) in your diet today. They are extremely rich in Iron and Vitamin C, which increases iron absorption!
+          </p>
+        </div>
+        {% endblock %}
+      </aside>
+      
+    </div>
+  </div>
+
+  <!-- Floating Chat Bubble -->
+  <button class="chat-bubble-toggle" type="button" onclick="toggleAIChat()" aria-label="Toggle AI Nutritionist">
+    <i class="fa-solid fa-comment-dots fs-4"></i>
+  </button>
+
+  <!-- Bootstrap 5.3 Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+  <!-- Frontend Libraries via CDN for React / Axios / Chart.js -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <script>
+    function toggleAIChat() {
+      // Temporary logic for chat toggle
+      alert("AI Nutritionist Chat coming soon!");
+    }
+  </script>
+  
+  {% block scripts %}{% endblock %}
+</body>
+</html>
